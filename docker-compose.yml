@@ -14,6 +14,7 @@ services:
     # source: https://www.reddit.com/r/selfhosted/comments/vf6jeg/i_used_unix_sockets_to_improve_the_performance_of/
     volumes:
       - pg-socket:/var/run/postgresql/
+      - pg-data:/var/lib/postgresql/data
 
   postgres-init:
     image: postgres:14
@@ -109,3 +110,4 @@ secrets:
 volumes:
   gui-socket:
   pg-socket:
+  pg-data:
