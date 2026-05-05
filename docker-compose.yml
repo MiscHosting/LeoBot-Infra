@@ -23,7 +23,6 @@ services:
       - ./scripts/init_db.sh:/init_db.sh
       - ./app/data:/app/data
       - pg-socket:/var/run/postgresql/
-      - pg-data:/var/lib/postgresql/data
     command: ["/bin/bash", "/init_db.sh"]
     depends_on:
       - postgres
@@ -94,7 +93,6 @@ services:
       - bot_secret
     volumes:
       - pg-socket:/var/run/postgresql/
-      - pg-data:/var/lib/postgresql/data
       - gui-socket:/gui-socket/
 
 configs:

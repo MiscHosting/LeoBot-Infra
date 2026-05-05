@@ -45,4 +45,6 @@ If migrating data from an old instance:
 1. Start only Postgres: `docker-compose up -d postgres`
 2. **Missing Roles**: Before running `pg_restore`, ensure any custom roles that own specific schemas exist (e.g., if the `analytics` schema is owned by `chengxin`, the restore will fail).
    ```bash
-   docker exec -i postgres psql -U appuser -d postgres -c CREATE USER chengxin
+   docker exec -i postgres psql -U appuser -d postgres -c "CREATE USER chengxin;"
+   ```
+3. Restore the dump: `docker exec -i postgres pg_restore -U appuser -d lion_data < backup.dump`
